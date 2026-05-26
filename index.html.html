@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Health Diasporas — Theoretical Framework</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f4ef;
+  --surface:#fff;
+  --ink:#18150f;
+  --mid:#5c5650;
+  --muted:#9e988f;
+  --border:#e5e0d6;
+  --blue:#1a56a0;--blue-lt:#ddeaf8;--blue-dk:#0e3a6e;
+  --teal:#0a7060;--teal-lt:#d2eeea;
+  --coral:#bf3a3a;--coral-lt:#f5e0e0;
+  --amber:#a86100;--amber-lt:#faebd4;
+  --violet:#5530b0;--violet-lt:#ece6f9;
+  --green:#276b34;--green-lt:#daeee0;
+  --pink:#962060;--pink-lt:#f4dded;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;overflow-x:hidden;}
+
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--teal));z-index:999;width:0;transition:width .1s;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;transition:background .3s,box-shadow .3s;}
+nav.sc{background:rgba(247,244,239,.96);box-shadow:0 1px 0 var(--border);backdrop-filter:blur(10px);}
+.brand{font-family:'Fraunces',serif;font-size:.82rem;font-weight:700;color:var(--blue);}
+.nav-links{display:flex;gap:20px;}
+.nav-links a{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--blue);}
+
+/* HERO — compact */
+.hero{padding:72px 48px 48px;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;min-height:52vh;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;padding:4px 12px;border-radius:3px;background:var(--blue-lt);color:var(--blue);font-size:.65rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px;}
+.hero-eyebrow .dot{width:5px;height:5px;border-radius:50%;background:var(--blue);}
+.hero h1{font-family:'Fraunces',serif;font-size:clamp(2.1rem,3.8vw,3.4rem);font-weight:900;line-height:1.04;letter-spacing:-.03em;margin-bottom:12px;}
+.hero h1 em{font-style:normal;color:var(--blue);}
+.hero-desc{font-size:.86rem;color:var(--mid);line-height:1.75;margin-bottom:10px;}
+.hero-team{font-size:.74rem;color:var(--muted);line-height:1.7;padding-top:10px;border-top:1px solid var(--border);margin-bottom:22px;}
+.hero-team strong{color:var(--amber);font-weight:600;}
+.hero-ctas{display:flex;gap:8px;flex-wrap:wrap;}
+.btn{padding:8px 18px;border-radius:4px;font-size:.74rem;font-weight:600;cursor:pointer;border:1px solid transparent;transition:all .22s;letter-spacing:.03em;}
+.btn-p{background:var(--blue);color:#fff;}
+.btn-g{background:transparent;color:var(--ink);border-color:var(--border);}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.1);}
+/* hero right: stat cards */
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.hsc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px 18px;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;}
+.hsc:not(.span2):hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.1);}
+.hsc-n{font-family:'Fraunces',serif;font-size:2.2rem;font-weight:900;line-height:1;}
+.hsc-l{font-size:.68rem;color:var(--muted);margin-top:3px;font-weight:500;}
+.hsc.span2{grid-column:span 2;text-align:left;padding:14px 18px;display:flex;align-items:center;gap:12px;}
+.hsc.span2 p{font-size:.78rem;color:var(--mid);line-height:1.6;}
+.hsc.span2 p strong{color:var(--ink);font-weight:600;}
+
+/* SHELL */
+.shell{max-width:1200px;margin:0 auto;padding:0 48px;}
+
+/* SECTION HEADER */
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:32px;padding-bottom:18px;border-bottom:1px solid var(--border);}
+.sh-left .lbl{font-size:.62rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;margin-bottom:5px;}
+.sh-left h2{font-family:'Fraunces',serif;font-size:clamp(1.4rem,2.4vw,2rem);font-weight:700;line-height:1.12;letter-spacing:-.02em;}
+.sh-right{font-size:.8rem;color:var(--mid);line-height:1.7;max-width:360px;flex-shrink:0;}
+
+/* ── STAGES SVG FLOW ── */
+section.s-stages{padding:64px 0;background:var(--surface);}
+.flow-wrap{overflow-x:auto;padding-bottom:4px;}
+.flow-wrap svg{display:block;min-width:760px;width:100%;}
+.snode{cursor:pointer;}
+.snode circle{transition:r .18s,filter .18s;}
+.snode:hover circle,.snode.active circle{filter:brightness(1.12);}
+.snode.active circle{stroke-width:4px !important;}
+/* stage labels below nodes */
+.snode text.stitle{font-size:10px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;}
+.snode text.ssub{font-size:8.5px;font-family:'Plus Jakarta Sans',sans-serif;}
+/* detail panel */
+.sdp{display:none;margin-top:20px;border-radius:10px;border-left:4px solid var(--dc,#1a56a0);background:var(--surface);border-top:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border);padding:22px 26px;}
+.sdp.vis{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;}
+.sdp-num{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:1.3rem;font-weight:900;color:#fff;flex-shrink:0;}
+.sdp-lbl{font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-bottom:3px;}
+.sdp-title{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;margin-bottom:12px;}
+.sdp-bullets{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;}
+.sdp-bullets li{font-size:.78rem;color:var(--mid);padding:3px 0 3px 14px;position:relative;line-height:1.5;}
+.sdp-bullets li::before{content:'→';position:absolute;left:0;font-size:.7rem;}
+
+/* ── THEORIES ── */
+section.s-theories{padding:64px 0;background:var(--bg);}
+.t-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.tc{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;}
+.tc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--c);transform:scaleX(0);transform-origin:left;transition:transform .25s;}
+.tc:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.08);border-color:var(--c);}
+.tc:hover::before{transform:scaleX(1);}
+.tc-chip{display:inline-block;padding:2px 9px;border-radius:3px;font-size:.6rem;font-weight:600;letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px;}
+.tc-name{font-family:'Fraunces',serif;font-size:.88rem;font-weight:700;line-height:1.28;margin-bottom:7px;}
+.tc-desc{font-size:.74rem;color:var(--mid);line-height:1.6;}
+.tc-cta{font-size:.66rem;font-weight:600;color:var(--muted);margin-top:9px;}
+.tc:hover .tc-cta{color:var(--blue);}
+
+/* 7th card spanning 2 cols to fill grid nicely */
+.tc.wide{grid-column:span 1;}
+
+/* ── HEATMAP MATRIX ── */
+section.s-matrix{padding:64px 0;background:var(--surface);}
+.hmwrap{overflow-x:auto;}
+.hmtable{width:100%;min-width:580px;border-collapse:separate;border-spacing:4px;}
+.hmtable th{font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 4px;text-align:center;color:var(--muted);font-weight:600;}
+.hmtable th.rh{text-align:left;min-width:130px;}
+.hmtable td{padding:10px 4px;text-align:center;border-radius:6px;font-size:.72rem;font-weight:600;transition:transform .18s;cursor:default;}
+.hmtable td.nc{text-align:left;font-size:.74rem;font-weight:500;padding-left:8px;background:transparent !important;color:var(--ink);}
+.hmtable td:not(.nc):hover{transform:scale(1.08);}
+.hm-strong{background:var(--hc);color:#fff;}
+.hm-mod{background:color-mix(in srgb,var(--hc) 35%,#fff);color:var(--hc-dk);}
+.hm-ind{background:var(--bg);color:var(--muted);border:1px solid var(--border);}
+.hm-legend{display:flex;gap:20px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
+.hm-leg{display:flex;align-items:center;gap:7px;font-size:.72rem;color:var(--mid);}
+.hm-swatch{width:28px;height:14px;border-radius:3px;}
+
+/* ── INTERSECTIONALITY ── */
+.inter{background:var(--violet-lt);border-top:1px solid rgba(85,48,176,.12);border-bottom:1px solid rgba(85,48,176,.12);padding:48px 48px;}
+.inter-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:48px;align-items:start;}
+.inter h3{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:700;color:var(--violet);margin-bottom:12px;}
+.inter p{font-size:.82rem;color:var(--mid);line-height:1.75;}
+.inter-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.itag{padding:6px 16px;border-radius:4px;font-size:.7rem;font-weight:600;border:1px solid rgba(85,48,176,.22);color:var(--violet);cursor:pointer;background:transparent;transition:all .2s;}
+.itag:hover,.itag.on{background:var(--violet);color:#fff;border-color:var(--violet);}
+
+/* ── IMPLICATIONS ── */
+section.s-impl{padding:64px 0;background:var(--bg);}
+.impl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+.icard{padding:20px;background:var(--surface);border-radius:8px;border:1px solid var(--border);border-top:3px solid var(--ic);transition:transform .22s;}
+.icard:hover{transform:translateY(-3px);}
+.icard-icon{font-size:1.1rem;margin-bottom:10px;}
+.icard-text{font-size:.76rem;color:var(--mid);line-height:1.6;}
+
+/* ── BIBLIOGRAPHY ── */
+section.s-bib{padding:64px 0;background:var(--surface);}
+/* timeline-style */
+.bib-tl{position:relative;padding-left:32px;}
+.bib-tl::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:1.5px;background:var(--border);}
+.bib-era{margin-bottom:32px;position:relative;}
+.bib-era-dot{position:absolute;left:-26px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--blue);border:2px solid var(--surface);}
+.bib-era-year{font-family:'Fraunces',serif;font-size:.82rem;font-weight:700;color:var(--blue);margin-bottom:10px;}
+.bib-items{display:flex;flex-direction:column;gap:6px;}
+.bib-item{font-size:.76rem;color:var(--mid);line-height:1.6;padding:10px 14px;background:var(--bg);border-radius:6px;}
+.bib-item strong{color:var(--ink);font-weight:600;}
+.bib-cats{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:24px;}
+.bcat{padding:4px 14px;border-radius:3px;font-size:.68rem;font-weight:600;border:1px solid var(--border);color:var(--mid);cursor:pointer;background:transparent;transition:all .2s;}
+.bcat:hover,.bcat.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+
+/* ── MODAL ── */
+.ov{position:fixed;inset:0;background:rgba(24,21,15,.48);z-index:500;display:flex;align-items:center;justify-content:center;padding:32px;opacity:0;pointer-events:none;transition:opacity .22s;backdrop-filter:blur(4px);}
+.ov.on{opacity:1;pointer-events:all;}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:32px;max-width:560px;width:100%;transform:scale(.95) translateY(10px);transition:transform .28s;position:relative;max-height:82vh;overflow-y:auto;}
+.ov.on .modal{transform:scale(1) translateY(0);}
+.m-bar{height:3px;border-radius:2px;margin-bottom:14px;}
+.m-close{position:absolute;top:14px;right:14px;background:var(--bg);border:1px solid var(--border);border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;color:var(--mid);}
+.m-close:hover{background:var(--border);}
+.m-title{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:700;margin-bottom:10px;}
+.m-body{font-size:.82rem;color:var(--mid);line-height:1.75;white-space:pre-line;}
+.m-tag{display:inline-block;margin-top:14px;padding:3px 12px;border-radius:3px;font-size:.65rem;font-weight:600;letter-spacing:.06em;color:#fff;}
+
+/* FOOTER */
+footer{padding:32px 48px;text-align:center;border-top:1px solid var(--border);background:var(--surface);}
+footer p{font-size:.7rem;color:var(--muted);line-height:1.8;max-width:640px;margin:0 auto;}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:0;}
+
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;min-height:auto;gap:28px;}
+  .hero-stats{grid-template-columns:repeat(4,1fr);}
+  .hsc.span2{grid-column:span 4;}
+  .t-grid{grid-template-columns:1fr 1fr;}
+  .impl-grid{grid-template-columns:1fr 1fr;}
+  .inter-inner{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+}
+@media(max-width:600px){
+  .shell,.hero,.inter{padding-left:20px;padding-right:20px;}
+  .t-grid,.impl-grid{grid-template-columns:1fr;}
+  .hero-stats{grid-template-columns:1fr 1fr;}
+  .hsc.span2{grid-column:span 2;}
+  .sdp-bullets{grid-template-columns:1fr;}
+  .modal{padding:24px 18px;}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<nav id="nav">
+  <div class="brand">Global Health Diasporas</div>
+  <div class="nav-links">
+    <a href="#stages">Stages</a>
+    <a href="#theories">Theories</a>
+    <a href="#matrix">Matrix</a>
+    <a href="#implications">Implications</a>
+    <a href="#bibliography">References</a>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero" id="top">
+  <div>
+    <div class="hero-eyebrow"><span class="dot"></span>Colombia Node · Javeriana · 2026</div>
+    <h1>A Theoretical Framework<br>for <em>Health Diasporas</em></h1>
+    <p class="hero-desc">How mobile health professionals from Colombia, Ghana, and Sri Lanka contribute to improving health systems in their communities of origin — and what theories help us understand why, how, and for whom.</p>
+    <p class="hero-team">Presented by the <strong>Colombia Team</strong> — Global Health Diasporas Project<br>Instituto de Salud Pública · Pontificia Universidad Javeriana<br>Funded by Novo Nordisk · Wellcome · Volkswagen Foundation</p>
+    <div class="hero-ctas">
+      <button class="btn btn-p" onclick="go('stages')">Start: migration stages</button>
+      <button class="btn btn-g" onclick="go('theories')">Theories</button>
+      <button class="btn btn-g" onclick="go('bibliography')">References</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hsc" onclick="openStatModal('countries')" onkeydown="if(event.key==='Enter')openStatModal('countries')" tabindex="0" role="button" aria-label="Countries: click for details"><div class="hsc-n" style="color:var(--blue)">3</div><div class="hsc-l">Countries ↗</div></div>
+    <div class="hsc" onclick="openStatModal('theories')" onkeydown="if(event.key==='Enter')openStatModal('theories')" tabindex="0" role="button" aria-label="Theories: click for details"><div class="hsc-n" style="color:var(--teal)">7</div><div class="hsc-l">Theories ↗</div></div>
+    <div class="hsc" onclick="openStatModal('stages')" onkeydown="if(event.key==='Enter')openStatModal('stages')" tabindex="0" role="button" aria-label="Migration stages: click for details"><div class="hsc-n" style="color:var(--coral)">6</div><div class="hsc-l">Migration stages ↗</div></div>
+    <div class="hsc" onclick="openStatModal('dimensions')" onkeydown="if(event.key==='Enter')openStatModal('dimensions')" tabindex="0" role="button" aria-label="Analytical dimensions: click for details"><div class="hsc-n" style="color:var(--violet)">9</div><div class="hsc-l">Analytical dimensions ↗</div></div>
+    <div class="hsc span2">
+      <p>Migration is a <strong>social determinant of health</strong> — not a neutral demographic event. This framework integrates structural, relational, and critical perspectives to move beyond the brain drain / brain gain binary.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ STAGES ═══ -->
+<section class="s-stages" id="stages">
+  <div class="shell">
+    <div class="sh">
+      <div class="sh-left">
+        <div class="lbl" style="color:var(--coral)">01 — Migration process</div>
+        <h2>6 interconnected stages</h2>
+      </div>
+      <div class="sh-right">A dynamic, non-linear trajectory. Experiences at each stage reshape decisions at every other. Click any node to explore it — the dashed arc shows feedback and return.</div>
+    </div>
+    <div class="flow-wrap" id="flowWrap"></div>
+    <div class="sdp" id="sdp"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ THEORIES ═══ -->
+<section class="s-theories" id="theories">
+  <div class="shell">
+    <div class="sh">
+      <div class="sh-left">
+        <div class="lbl" style="color:var(--blue)">02 — Theoretical lenses</div>
+        <h2>7 frameworks that explain the diaspora</h2>
+      </div>
+      <div class="sh-right">Each theory illuminates a different dimension of why professionals migrate, what happens on arrival, and how they connect back. Click any card to read the full explanation.</div>
+    </div>
+    <div class="t-grid" id="tGrid"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ MATRIX ═══ -->
+<section class="s-matrix" id="matrix">
+  <div class="shell">
+    <div class="sh">
+      <div class="sh-left">
+        <div class="lbl" style="color:var(--teal)">03 — Theory × stage</div>
+        <h2>Contribution heatmap</h2>
+      </div>
+      <div class="sh-right">Color intensity shows how strongly each theoretical lens explains dynamics at each stage. Darker = stronger explanatory role.</div>
+    </div>
+    <div class="hmwrap"><table class="hmtable" id="hmtable"></table></div>
+    <div class="hm-legend" id="hmlegend"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ INTERSECTIONALITY ═══ -->
+<div class="inter">
+  <div class="inter-inner">
+    <div>
+      <div class="lbl" style="color:var(--violet);font-size:.62rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;margin-bottom:8px;">Cross-cutting axis</div>
+      <h3>Intersectionality</h3>
+      <p>Gender, ethnicity, class, legal status, age, and generation do not operate in isolation — they interact dynamically to produce specific configurations of opportunity and vulnerability. A Black Afro-Caribbean nurse from Colombia's Pacific coast does not have the same experience as a male urban physician, even under the same structural conditions.</p>
+      <p style="margin-top:10px;font-size:.72rem;color:rgba(85,48,176,.6);">Click any dimension to read its analytical definition ↓</p>
+    </div>
+    <div>
+      <div class="inter-tags" id="itags"></div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══ IMPLICATIONS ═══ -->
+<section class="s-impl" id="implications">
+  <div class="shell">
+    <div class="sh">
+      <div class="sh-left">
+        <div class="lbl" style="color:var(--amber)">04 — For practice</div>
+        <h2>Implications for diaspora projects</h2>
+      </div>
+      <div class="sh-right">How this integrated framework guides research design, intervention, and policy — grounded in each theory's specific contribution.</div>
+    </div>
+    <div class="impl-grid" id="implGrid"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══ BIBLIOGRAPHY ═══ -->
+<section class="s-bib" id="bibliography">
+  <div class="shell">
+    <div class="sh">
+      <div class="sh-left">
+        <div class="lbl" style="color:var(--mid)">05 — References</div>
+        <h2>Bibliography</h2>
+      </div>
+      <div class="sh-right">Key sources organized by theoretical tradition. Filter by theme or browse the chronological timeline.</div>
+    </div>
+    <div class="bib-cats" id="bibCats"></div>
+    <div class="bib-tl" id="bibTl"></div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Global Health Diasporas Project · Colombia Node</strong><br>
+  Instituto de Salud Pública · Pontificia Universidad Javeriana · Bogotá, 2026<br>
+  Funded by Novo Nordisk Foundation · Wellcome · Volkswagen Foundation<br>
+  <em>Migration is a dynamic, non-linear, context-dependent process. Real trajectories overlap and are shaped by historical, political, economic, and socio-cultural factors.</em></p>
+</footer>
+
+<!-- MODAL -->
+<div class="ov" id="ov" onclick="closeOv(event)">
+  <div class="modal">
+    <button class="m-close" onclick="closeM()">✕</button>
+    <div class="m-bar" id="mBar"></div>
+    <div class="m-title" id="mTitle"></div>
+    <div class="m-body" id="mBody"></div>
+    <span class="m-tag" id="mTag"></span>
+  </div>
+</div>
+
+<script>
+/* ── DATA ─────────────────────────────────────────── */
+const stageColors=['#1a56a0','#5530b0','#a86100','#bf3a3a','#0a7060','#276b34'];
+
+const stages=[
+  {num:1,title:'Origin',sub:'Pre-departure',c:'#1a56a0',
+   bullets:['Contexts of exclusion, inequality, and limited professional development','Aspirations, imaginaries, and decision-making to migrate','Push factors: low wages, insecurity, lack of career pathways','Information gathered through social networks and family ties']},
+  {num:2,title:'Transit',sub:'Mobility',c:'#5530b0',
+   bullets:['Routes, intermediaries, risks, and costs','Support networks reduce information asymmetry','Experiences of uncertainty and border encounters','Legal status negotiations begin here']},
+  {num:3,title:'Arrival',sub:'Settlement',c:'#a86100',
+   bullets:['Initial insertion: work, housing, legal status','Credential recognition limbo — where many get "stuck"','Discrimination and barriers to institutional support','EMCONET: precarious employment begins here']},
+  {num:4,title:'Establishment',sub:'Integration',c:'#bf3a3a',
+   bullets:['Building social networks and community life','Organizational involvement and human capital development','Double consciousness: operating in two cultural frameworks','Acculturative stress and psychosocial factors emerge']},
+  {num:5,title:'Transnational',sub:'Engagement',c:'#0a7060',
+   bullets:['Remittances and financial transfers to origin communities','Knowledge transfer and diaspora health missions','Political participation across borders','The "going and coming" — circular practices of care']},
+  {num:6,title:'Return',sub:'Reconfiguration',c:'#276b34',
+   bullets:['Returns, circulations, and re-migration decisions','New forms of belonging and transnational citizenship','Brain circulation rather than linear brain drain','Re-integration into origin health systems']}
+];
+
+const theories=[
+  {name:'Social Networks & Relational Approach',tag:'Relational',c:'#1a56a0',cbg:'#ddeaf8',
+   desc:'Migration is embedded in networks connecting people, places, and resources — enabling flows of information, support, and opportunity across borders.',
+   detail:'Migrant networks reduce the costs and risks of migration and constitute a "migratory social capital" transmitted intergenerationally (Massey et al., 1993). Kinship ties, friendship, and shared origin create dense structures that channel not just people but knowledge and resources back to communities of origin. For Colombian health professionals, these networks toward Miami, New York, Madrid, and London have consolidated stable migratory corridors. Granovetter (1973) showed that weak ties — acquaintances rather than close friends — are often more effective for accessing information about new opportunities.'},
+  {name:'World-Systems Perspective',tag:'Structural',c:'#5530b0',cbg:'#ece6f9',
+   desc:'Migration stems from structural inequalities between core and periphery, shaped by the global political economy and persistent labor demand in the Global North.',
+   detail:'Labonté & Schrecker (2007) call globalization itself a social determinant of health. International trade rules, structural adjustment policies, and professional mobility agreements are political decisions with direct consequences for the health of entire populations. Colombian doctors and nurses leaving for Spain or the UK respond to conditions shaped by decades of macroeconomic policy and active North-country recruitment strategies. The 2010 WHO Code of Practice on International Recruitment attempts to regulate this — but it is non-binding.'},
+  {name:'Social & Human Capital',tag:'Capital',c:'#a86100',cbg:'#faebd4',
+   desc:'Migrants mobilize skills, credentials, and relational resources that generate returns for themselves and for communities of origin across multiple contexts.',
+   detail:'Becker\'s (1964) human capital theory frames professional training as investment. When trained professionals emigrate, their country loses that investment. But diaspora can generate "brain gain" through remittances, short-term missions, knowledge transfer, and capacity building (Taslakian et al., 2022). Bourdieu (1986) adds social capital — the aggregate of resources linked to durable networks of mutual recognition — which amplifies the effectiveness of individual human capital. Coleman (1988) distinguishes: human capital resides in persons; social capital resides in the structure of their relations.'},
+  {name:'Diaspora Perspectives',tag:'Transnational',c:'#bf3a3a',cbg:'#f5e0e0',
+   desc:'Diasporas are multi-sited communities maintaining enduring symbolic, political, and economic ties with their places of origin and destination.',
+   detail:'Safran\'s six criteria and Stuart Hall\'s cultural hybridization framework show that diasporic identity is built at the intersection of memory and action. Robin Cohen categorizes diaspora types: victim (Jewish, Armenian), labor (Indian, Turkish), commercial (Chinese, Lebanese), imperial, and deterritorialized. Health diasporas are a specific modality — highly qualified networks sharing origin, values, and expertise, capable of channeling knowledge back home through scientific associations, short-term missions, and telemedicine platforms.'},
+  {name:'Institutionalism & Political Economy',tag:'Institutional',c:'#0a7060',cbg:'#d2eeea',
+   desc:'Policies, institutions, and power relations shape opportunities, constrain choices, and produce systematically unequal migration outcomes.',
+   detail:'The EMCONET model (Benach & Muntaner, 2010) shows employment conditions — not just working conditions — are social determinants of health. Precarious employment has five dimensions: contractual insecurity, income insufficiency, vulnerability to the employer, lack of social protection, and low control over work. Migrant health professionals frequently get trapped in precarity during credential recognition limbo: physicians working as auxiliaries, nurses with postgraduate degrees in basic care roles, specialists accepting conditions no local professional would accept because their migration status depends on keeping that contract (Connell, 2010).'},
+  {name:'Transnationalism',tag:'Trans-national',c:'#276b34',cbg:'#daeee0',
+   desc:'Migrants forge simultaneous social relations linking origin and destination societies — economic, political, and sociocultural — creating transnational social fields.',
+   detail:'Basch, Glick Schiller & Szanton Blanc (1994) defined transmigrants as those who "forge and sustain simultaneous multifaceted social relations." Levitt & Glick Schiller\'s transnational social field captures two dimensions: ways of being (concrete practices — sending money, calling, voting) and ways of belonging (subjective identification, even without daily action). Guarnizo & Smith (1998) distinguish transnationalism from above (states, corporations, NGOs) and from below (migrant families, hometown associations, informal networks). Both operate simultaneously and shape each other.'},
+  {name:'Global Care Chains',tag:'Gender & Care',c:'#962060',cbg:'#f4dded',
+   desc:'A series of personal links across the world based on paid and unpaid care work — extracting emotional and professional labor from South to North.',
+   detail:'Hochschild (2000) coined the term to describe how women from the Global South care for households in the North while their own children are cared for by someone poorer back home. Yeates expanded this to include nursing and professional health care, revealing "care drain" — the structural dependence of Northern health systems on Southern-trained labor. Camila Esguerra\'s transnational care webs (tramas transnacionales del cuidado) capture the Colombian-specific intersection of forced displacement, structural racism, and labor exploitation — where migration is often not voluntary improvement but survival.'}
+];
+
+const matrixData={
+  lenses:['Social Networks','World-Systems','Human Capital','Diaspora','Institutionalism','Transnationalism','Care Chains'],
+  lensColors:['#1a56a0','#5530b0','#a86100','#bf3a3a','#0a7060','#276b34','#962060'],
+  stages:['Origin','Transit','Arrival','Settlement','Transnational'],
+  data:[
+    ['strong','strong','strong','strong','strong'],
+    ['strong','moderate','strong','strong','strong'],
+    ['indirect','moderate','strong','strong','strong'],
+    ['indirect','indirect','indirect','strong','strong'],
+    ['strong','strong','strong','strong','strong'],
+    ['moderate','moderate','strong','strong','strong'],
+    ['indirect','moderate','strong','strong','strong']
+  ]
+};
+
+const iDimensions=[
+  {label:'Gender',def:'Gender operates as one of the most determining dimensions in global health professional migration. Women from the Global South are disproportionately concentrated in nursing, family medicine, and home care in receiving countries — reflecting the transnational transfer of reproductive labor. This feminization raises critical questions about recognition, remuneration, and working conditions (Kofman & Raghuram, 2015).'},
+  {label:'Ethnicity',def:'Structural racism is expressed in credential recognition policies, hiring criteria, promotion opportunities, and material conditions of professional practice — reflecting colonial logics that persist in the institutional cultures of receiving countries. Physicians and nurses from the Global South, especially those from ethnically subalternized groups, frequently face deskilling and are relegated to positions of lesser prestige and remuneration (Crenshaw, 1989).'},
+  {label:'Social class',def:'Social class mediates migratory mobility structurally. Access to cultural capital (credentials, linguistic competencies, contact networks) and economic capital determines who can navigate formal and informal migration barriers. For some professionals, migration is a deliberate capital accumulation strategy; for others, it is a response to "expulsion" caused by the deterioration of public health systems (Sassen, 2015).'},
+  {label:'Legal status',def:'Legal status is one of the most powerful determinants of migrant health professionals\' working conditions. Credential recognition processes create periods of legal limbo during which professionals cannot fully practice. This vulnerability toward employers leads to accepting conditions no local professional would accept (EMCONET model; Benach et al., 2011).'},
+  {label:'Territory',def:'Migration does not only occur between nations — it frequently involves displacements starting from rural, peripheral, and highly vulnerable territories toward urban centers or Global North countries, amplifying already profound territorial equity gaps in access to health services. The Pacific region of Colombia is a paradigmatic case (PAHO, 2023; WHO, 2020).'},
+  {label:'Generation',def:'The first generation maintains a visceral relationship with origin marked by nostalgia and "migratory grief." The second and third generations inhabit spaces of cultural hybridity, where identity is reconstructed from fragments of parental culture and the influence of the local environment — inhabiting what Stuart Hall calls a "third space" between origin and residence nation.'},
+  {label:'Decolonial perspective',def:'The decolonial perspective challenges the North-South asymmetry in knowledge production, the subalternization of Southern health systems, and the colonial logics embedded in global recruitment policies. Drawing on Walsh, Quijano, and Fanon, this lens demands research that does not reproduce the extractivism it seeks to critique — centering Southern epistemologies and community-based knowledge production.'}
+];
+
+const implications=[
+  {icon:'📐',c:'#1a56a0',text:'Ground research questions in theory — explain not just what happens, but why, where, and for whom. Use the EMCONET model to connect employment conditions to health outcomes.'},
+  {icon:'🗺️',c:'#5530b0',text:'Use comparative, multi-sited approaches adapted to the full migration trajectory — not a single snapshot. Include both sending and receiving contexts simultaneously.'},
+  {icon:'🤝',c:'#a86100',text:'Engage diaspora actors as co-producers of knowledge and change at every stage — not just as research subjects or remittance senders.'},
+  {icon:'✅',c:'#bf3a3a',text:'Develop stage-appropriate interventions tailored to each stage\'s specific needs, assets, and constraints rather than generic "migration solutions."'},
+  {icon:'🌉',c:'#0a7060',text:'Strengthen links between communities, institutions, and policymakers across borders — addressing both transnationalism from above (states) and from below (families, HTAs).'},
+  {icon:'⚖️',c:'#276b34',text:'Advocate for binding international recruitment frameworks, equitable credential recognition, and diaspora programs that go beyond remittances.'},
+  {icon:'🔬',c:'#962060',text:'Apply intersectional analysis to all data — disaggregate by gender, ethnicity, class, and territory to make differential vulnerabilities visible and actionable.'},
+  {icon:'📊',c:'#1a56a0',text:'Design monitoring systems that capture transnational contributions — knowledge transfer, diaspora health missions, policy advocacy — not just financial remittances sent.'}
+];
+
+const bibData=[
+  {year:'1964–1986',theme:'Capital & Networks',refs:[
+    {a:'Becker, G.',y:1964,t:'Human Capital.',j:'New York: NBER / Columbia University Press.'},
+    {a:'Bourdieu, P.',y:1986,t:'The forms of capital.',j:'In: Handbook of Theory and Research for the Sociology of Education. New York: Greenwood.'},
+    {a:'Coleman, J.',y:1988,t:'Social capital in the creation of human capital.',j:'American Journal of Sociology, 94(S), S95–S120.'}
+  ]},
+  {year:'1990–1999',theme:'Migration Theory',refs:[
+    {a:'Massey, D. et al.',y:1993,t:'Theories of international migration: a review and appraisal.',j:'Population and Development Review, 19(3), 431–466.'},
+    {a:'Basch, L., Glick Schiller, N., & Szanton Blanc, C.',y:1994,t:'Nations Unbound: Transnational Projects, Postcolonial Predicaments.',j:'Langhorne: Gordon and Breach.'},
+    {a:'Putnam, R.',y:1993,t:'Making Democracy Work.',j:'Princeton: Princeton University Press.'},
+    {a:'Safran, W.',y:1991,t:'Diasporas in modern societies: myths of homeland and return.',j:'Diaspora, 1(1), 83–99.'},
+    {a:'Portes, A., Guarnizo, L., & Landolt, P.',y:1999,t:'The study of transnationalism.',j:'Ethnic and Racial Studies, 22(2), 217–237.'}
+  ]},
+  {year:'2000–2007',theme:'Global Health & Care Chains',refs:[
+    {a:'Hochschild, A.',y:2000,t:'Global care chains and emotional surplus value.',j:'In: On the Edge. London: Jonathan Cape.'},
+    {a:'Koplan, J. et al.',y:2009,t:'Towards a common definition of global health.',j:'The Lancet, 373(9679), 1993–1995.'},
+    {a:'WHO Commission on Social Determinants.',y:2008,t:'Closing the Gap in a Generation.',j:'Geneva: WHO.'},
+    {a:'Labonté, R., & Schrecker, T.',y:2007,t:'Globalization and social determinants of health.',j:'Globalization and Health, 3(1), 6.'},
+    {a:'Levitt, P., & Glick Schiller, N.',y:2004,t:'Conceptualizing simultaneity: a transnational social field perspective.',j:'International Migration Review, 38(3), 1002–1039.'},
+    {a:'Packer, C. et al.',y:2007,t:'The global health workforce crisis: what are the options?',j:'Globalization and Health, 3(1), 5.'}
+  ]},
+  {year:'2008–2015',theme:'Employment & Precarity',refs:[
+    {a:'Benach, J., & Muntaner, C.',y:2007,t:'Precarious employment and health.',j:'Journal of Epidemiology & Community Health, 61(4), 276–277.'},
+    {a:'Benach, J. et al.',y:2010,t:'Unemployment, informal work, precarious employment.',j:'WHO Commission on Social Determinants of Health. Final Report.'},
+    {a:'Benach, J. et al.',y:2014,t:'Precarious employment: understanding an emerging social determinant.',j:'Annual Review of Public Health, 35, 229–253.'},
+    {a:'Connell, J.',y:2010,t:'Migration and the Globalisation of Health Care.',j:'Cheltenham: Edward Elgar.'},
+    {a:'Marmot, M.',y:2015,t:'The Health Gap.',j:'London: Bloomsbury.'},
+    {a:'WHO.',y:2010,t:'WHO Global Code of Practice on International Recruitment of Health Personnel.',j:'Geneva: WHO.'}
+  ]},
+  {year:'2016–2026',theme:'Diaspora & Intersectionality',refs:[
+    {a:'Crenshaw, K.',y:1989,t:'Demarginalizing the intersection of race and sex.',j:'University of Chicago Legal Forum, 1989(1), 139–167.'},
+    {a:'Collins, P.H., & Bilge, S.',y:2016,t:'Intersectionality.',j:'Cambridge: Polity Press.'},
+    {a:'Sassen, S.',y:2015,t:'Expulsions: Brutality and Complexity in the Global Economy.',j:'Cambridge MA: Harvard University Press.'},
+    {a:'Taslakian, B. et al.',y:2022,t:'Diaspora health professionals as external aid to strengthen health systems.',j:'BMJ Global Health, 7(5), e008519.'},
+    {a:'Esguerra Muelle, C.',y:2014,t:'Transnational care webs.',j:'Nómadas, 41, 155–169.'},
+    {a:'Arabi, A., Ettahri, S., & Vázquez, J.',y:2023,t:'Diasporas and planetary citizenship.',j:'Migraciones, 57, 1–24.'},
+    {a:'Kofman, E., & Raghuram, P.',y:2015,t:'Gendered Migrations and Global Social Reproduction.',j:'London: Palgrave Macmillan.'},
+    {a:'Yeates, N.',y:2009,t:'Globalizing Care Economies and Migrant Workers.',j:'London: Palgrave Macmillan.'}
+  ]}
+];
+
+/* ── RENDER STAGES ──────────────────────────────── */
+function renderStages(){
+  /* ── Canvas-based animated stage diagram ── */
+  const wrap = document.getElementById('flowWrap');
+  wrap.innerHTML = '';
+  const cvs = document.createElement('canvas');
+  cvs.style.cssText = 'display:block;width:100%;cursor:pointer;';
+  wrap.appendChild(cvs);
+
+  const sdp = document.getElementById('sdp');
+  let activeI = -1;
+  let tick = 0;
+  let dotT = 0; // animated dot position along arrows
+  let arcProgress = 0; // arc draw-in animation
+  let arcDone = false;
+
+  // particle dots on arrows
+  const dots = [{t:0},{t:0.33},{t:0.66}];
+
+  function resize(){
+    const W = wrap.clientWidth || 880;
+    cvs.width = W * devicePixelRatio;
+    cvs.height = 270 * devicePixelRatio;
+    cvs.style.height = '270px';
+  }
+  resize();
+  window.addEventListener('resize', ()=>{ resize(); });
+
+  function draw(){
+    const dpr = devicePixelRatio;
+    const W = cvs.width / dpr;
+    const H = 270;
+    const ctx = cvs.getContext('2d');
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,W,H);
+
+    const pad = Math.min(60, W*0.07);
+    const r = Math.min(34, W*0.038);
+    const midY = 108;
+    const xs = stages.map((_,i) => pad + i*((W - 2*pad)/5));
+
+    tick += 0.016;
+    dotT = (dotT + 0.004) % 1;
+    if(arcProgress < 1) arcProgress = Math.min(1, arcProgress + 0.012);
+
+    /* ── subtle bob animation per node ── */
+    const bobs = stages.map((_,i) => Math.sin(tick*1.1 + i*1.1)*3.5);
+
+    /* ── draw connecting lines with animated traveling dot ── */
+    for(let i=0;i<5;i++){
+      const x1=xs[i]+r+2, y1=midY+bobs[i];
+      const x2=xs[i+1]-r-2, y2=midY+bobs[i+1];
+      // line
+      ctx.beginPath();
+      ctx.moveTo(x1,y1); ctx.lineTo(x2,y2);
+      ctx.strokeStyle='#d4cfc6'; ctx.lineWidth=1.5;
+      ctx.stroke();
+      // arrow head
+      const ang = Math.atan2(y2-y1,x2-x1);
+      ctx.save();
+      ctx.translate(x2,y2); ctx.rotate(ang);
+      ctx.beginPath(); ctx.moveTo(-10,0); ctx.lineTo(-10,-5); ctx.lineTo(0,0); ctx.lineTo(-10,5); ctx.closePath();
+      ctx.fillStyle='#b8b0a4'; ctx.fill();
+      ctx.restore();
+    }
+
+    /* ── animated traveling dots on arrows ── */
+    dots.forEach((dot,di)=>{
+      const t = (dotT + di*0.33) % 1;
+      // which segment? t across all 5 segments
+      const seg = Math.floor(t*5);
+      const segT = (t*5)%1;
+      if(seg>=5)return;
+      const x1=xs[seg]+r+2, y1=midY+bobs[seg];
+      const x2=xs[seg+1]-r-2, y2=midY+bobs[seg+1];
+      const px=x1+(x2-x1)*segT, py=y1+(y2-y1)*segT;
+      ctx.beginPath(); ctx.arc(px,py,3.5,0,Math.PI*2);
+      ctx.fillStyle = stages[seg].c + 'cc'; ctx.fill();
+    });
+
+    /* ── animated return arc ── */
+    const ax0=xs[5], ay0=midY+r+6+bobs[5];
+    const ax1=xs[0], ay1=midY+r+6+bobs[0];
+    const cpx=W/2, cpy=H-14;
+
+    // draw arc progressively
+    if(arcProgress > 0){
+      ctx.save();
+      ctx.beginPath();
+      // sample points along quadratic curve up to arcProgress
+      const steps=80;
+      const lim=Math.floor(steps*arcProgress);
+      for(let s=0;s<=lim;s++){
+        const tq=s/steps;
+        const px=(1-tq)*(1-tq)*ax0+2*(1-tq)*tq*cpx+tq*tq*ax1;
+        const py=(1-tq)*(1-tq)*ay0+2*(1-tq)*tq*cpy+tq*tq*ay1;
+        if(s===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+      }
+      ctx.setLineDash([6,4]);
+      ctx.strokeStyle='rgba(10,112,96,0.45)'; ctx.lineWidth=1.6;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // small arrowhead at end of drawn arc
+      if(arcProgress>0.05){
+        const tq=lim/steps, tqp=(lim-1)/steps;
+        const px=(1-tq)*(1-tq)*ax0+2*(1-tq)*tq*cpx+tq*tq*ax1;
+        const py=(1-tq)*(1-tq)*ay0+2*(1-tq)*tq*cpy+tq*tq*ay1;
+        const pxp=(1-tqp)*(1-tqp)*ax0+2*(1-tqp)*tqp*cpx+tqp*tqp*ax1;
+        const pyp=(1-tqp)*(1-tqp)*ay0+2*(1-tqp)*tqp*cpy+tqp*tqp*ay1;
+        const ang=Math.atan2(py-pyp,px-pxp);
+        ctx.save(); ctx.translate(px,py); ctx.rotate(ang);
+        ctx.beginPath(); ctx.moveTo(-8,0); ctx.lineTo(-8,-4); ctx.lineTo(0,0); ctx.lineTo(-8,4); ctx.closePath();
+        ctx.fillStyle='rgba(10,112,96,0.55)'; ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    // arc label
+    ctx.font=`600 8px 'Plus Jakarta Sans',sans-serif`;
+    ctx.fillStyle='rgba(10,112,96,0.6)';
+    ctx.textAlign='center';
+    ctx.fillText('RETURN · FEEDBACK LOOP · RECONFIGURATION', W/2, H-2);
+
+    /* ── nodes ── */
+    stages.forEach((s,i)=>{
+      const x=xs[i], cy=midY+bobs[i];
+      const isActive = activeI===i;
+      const isHover = hovI===i;
+
+      // glow ring for active
+      if(isActive){
+        ctx.beginPath(); ctx.arc(x,cy,r+9,0,Math.PI*2);
+        ctx.strokeStyle=s.c+'44'; ctx.lineWidth=8; ctx.stroke();
+        ctx.strokeStyle=s.c+'88'; ctx.lineWidth=3; ctx.stroke();
+      }
+
+      // pulse ring for hover
+      if(isHover && !isActive){
+        const pr = r + 5 + Math.sin(tick*4)*2;
+        ctx.beginPath(); ctx.arc(x,cy,pr,0,Math.PI*2);
+        ctx.strokeStyle=s.c+'55'; ctx.lineWidth=2; ctx.stroke();
+      }
+
+      // circle
+      ctx.beginPath(); ctx.arc(x,cy,r,0,Math.PI*2);
+      ctx.fillStyle=s.c + (isActive?'ff':'ee');
+      ctx.fill();
+      ctx.strokeStyle='#ffffff'; ctx.lineWidth=isActive?3:2;
+      ctx.stroke();
+
+      // number
+      ctx.font=`900 ${Math.round(r*0.5)}px 'Fraunces',serif`;
+      ctx.fillStyle='#ffffff'; ctx.textAlign='center';
+      ctx.fillText(s.num, x, cy+r*0.18);
+
+      // title below
+      ctx.font=`600 ${Math.min(9.5,W*0.011)}px 'Plus Jakarta Sans',sans-serif`;
+      ctx.fillStyle=s.c;
+      ctx.fillText(s.title, x, cy+r+15);
+      ctx.font=`400 ${Math.min(8.5,W*0.009)}px 'Plus Jakarta Sans',sans-serif`;
+      ctx.fillStyle='#9e988f';
+      ctx.fillText(s.sub, x, cy+r+27);
+    });
+
+    raf = requestAnimationFrame(draw);
+  }
+
+  let hovI=-1, raf;
+
+  function getIdx(e){
+    const rect=cvs.getBoundingClientRect();
+    const scaleX=cvs.width/devicePixelRatio/rect.width;
+    const mx=(e.clientX-rect.left)*scaleX;
+    const my=(e.clientY-rect.top);
+    const pad=Math.min(60,rect.width*0.07);
+    const r=Math.min(34,rect.width*0.038);
+    const xs=stages.map((_,i)=>pad+i*((rect.width-2*pad)/5));
+    const bobs=stages.map((_,i)=>Math.sin(tick*1.1+i*1.1)*3.5);
+    for(let i=0;i<stages.length;i++){
+      const cy=108+bobs[i];
+      if(Math.hypot(mx-xs[i],my-cy)<r+4) return i;
+    }
+    return -1;
+  }
+
+  cvs.addEventListener('mousemove',e=>{ hovI=getIdx(e); cvs.style.cursor=hovI>=0?'pointer':'default'; });
+  cvs.addEventListener('mouseleave',()=>{ hovI=-1; });
+
+  cvs.addEventListener('click',e=>{
+    const i=getIdx(e);
+    if(i<0) return;
+    if(activeI===i){ sdp.className='sdp'; activeI=-1; return; }
+    activeI=i;
+    const s=stages[i];
+    sdp.style.setProperty('--dc',s.c);
+    sdp.className='sdp vis';
+    sdp.style.opacity='0'; sdp.style.transform='translateY(8px)';
+    sdp.innerHTML=`
+      <div class="sdp-num" style="background:${s.c}">${s.num}</div>
+      <div>
+        <div class="sdp-lbl" style="color:${s.c}">Stage ${s.num}</div>
+        <div class="sdp-title">${s.title} / ${s.sub}</div>
+        <ul class="sdp-bullets">
+          ${s.bullets.map(b=>`<li><span style="color:${s.c};position:absolute;left:0;">→</span>${b}</li>`).join('')}
+        </ul>
+      </div>`;
+    requestAnimationFrame(()=>{
+      sdp.style.transition='opacity .3s,transform .3s';
+      sdp.style.opacity='1'; sdp.style.transform='translateY(0)';
+    });
+  });
+
+  draw();
+}
+
+/* ── RENDER THEORIES ────────────────────────────── */
+function renderTheories(){
+  const g=document.getElementById('tGrid');
+  theories.forEach(t=>{
+    const d=document.createElement('div');
+    d.className='tc';
+    d.style.setProperty('--c',t.c);
+    d.innerHTML=`<span class="tc-chip" style="background:${t.cbg};color:${t.c}">${t.tag}</span>
+      <div class="tc-name">${t.name}</div>
+      <div class="tc-desc">${t.desc}</div>
+      <div class="tc-cta">Read more →</div>`;
+    d.addEventListener('click',()=>openModal(t.name,t.detail,t.tag,t.c));
+    g.appendChild(d);
+  });
+}
+
+/* ── RENDER HEATMAP ─────────────────────────────── */
+function renderMatrix(){
+  const t=document.getElementById('hmtable');
+  let h=`<thead><tr><th class="rh">Theory</th>`;
+  matrixData.stages.forEach(s=>{h+=`<th>${s}</th>`;});
+  h+=`</tr></thead><tbody>`;
+  matrixData.lenses.forEach((l,i)=>{
+    const c=matrixData.lensColors[i];
+    h+=`<tr><td class="nc">${l}</td>`;
+    matrixData.data[i].forEach(v=>{
+      if(v==='strong') h+=`<td class="hm-strong" style="--hc:${c}" title="Strong">●</td>`;
+      else if(v==='moderate') h+=`<td class="hm-mod" style="--hc:${c};--hc-dk:${c}" title="Moderate">◑</td>`;
+      else h+=`<td class="hm-ind" title="Indirect">○</td>`;
+    });
+    h+=`</tr>`;
+  });
+  t.innerHTML=h+`</tbody>`;
+
+  document.getElementById('hmlegend').innerHTML=`
+    <div class="hm-leg"><div class="hm-swatch" style="background:#1a56a0"></div> Strong — central explanatory role</div>
+    <div class="hm-leg"><div class="hm-swatch" style="background:color-mix(in srgb,#1a56a0 35%,#fff)"></div> Moderate — conditional contribution</div>
+    <div class="hm-leg"><div class="hm-swatch" style="background:var(--bg);border:1px solid var(--border)"></div> Indirect — background conditions</div>`;
+}
+
+/* ── RENDER INTERSECTIONALITY ───────────────────── */
+function renderITags(){
+  const c=document.getElementById('itags');
+  iDimensions.forEach(d=>{
+    const b=document.createElement('button');
+    b.className='itag'; b.textContent=d.label;
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.itag').forEach(t=>t.classList.remove('on'));
+      b.classList.add('on');
+      openModal(d.label,d.def,'Analytical dimension','#5530b0');
+    });
+    c.appendChild(b);
+  });
+}
+
+/* ── RENDER IMPLICATIONS ────────────────────────── */
+function renderImpl(){
+  const g=document.getElementById('implGrid');
+  implications.forEach(im=>{
+    const d=document.createElement('div');
+    d.className='icard';
+    d.style.setProperty('--ic',im.c);
+    d.innerHTML=`<div class="icard-icon">${im.icon}</div><div class="icard-text">${im.text}</div>`;
+    g.appendChild(d);
+  });
+}
+
+/* ── RENDER BIBLIOGRAPHY ────────────────────────── */
+function renderBib(){
+  const cats=document.getElementById('bibCats');
+  const tl=document.getElementById('bibTl');
+  let activeTheme='all';
+
+  function buildTl(theme){
+    tl.innerHTML='';
+    bibData.forEach(group=>{
+      if(theme!=='all'&&group.theme!==theme)return;
+      const era=document.createElement('div');
+      era.className='bib-era';
+      const filtered=group.refs.filter(_=>true);
+      era.innerHTML=`<div class="bib-era-dot" style="background:var(--blue)"></div>
+        <div class="bib-era-year">${group.year} — ${group.theme}</div>
+        <div class="bib-items">${filtered.map(r=>`<div class="bib-item"><strong>${r.a} (${r.y}).</strong> ${r.t} <em>${r.j}</em></div>`).join('')}</div>`;
+      tl.appendChild(era);
+    });
+  }
+
+  // all button
+  const allBtn=document.createElement('button');
+  allBtn.className='bcat on'; allBtn.textContent='All themes';
+  allBtn.addEventListener('click',()=>{
+    document.querySelectorAll('.bcat').forEach(b=>b.classList.remove('on'));
+    allBtn.classList.add('on'); buildTl('all');
+  });
+  cats.appendChild(allBtn);
+
+  bibData.forEach(group=>{
+    const btn=document.createElement('button');
+    btn.className='bcat'; btn.textContent=group.theme;
+    btn.addEventListener('click',()=>{
+      document.querySelectorAll('.bcat').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on'); buildTl(group.theme);
+    });
+    cats.appendChild(btn);
+  });
+  buildTl('all');
+}
+
+/* ── MODAL ──────────────────────────────────────── */
+function openModal(title,body,tag,color){
+  document.getElementById('mBar').style.background=color;
+  document.getElementById('mTitle').textContent=title;
+  document.getElementById('mBody').textContent=body;
+  const tg=document.getElementById('mTag');tg.textContent=tag;tg.style.background=color;
+  document.getElementById('ov').classList.add('on');
+}
+function closeM(){document.getElementById('ov').classList.remove('on');}
+function closeOv(e){if(e.target===document.getElementById('ov'))closeM();}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+/* ── SCROLL ─────────────────────────────────────── */
+window.addEventListener('scroll',()=>{
+  document.getElementById('prog').style.width=(window.scrollY/(document.body.scrollHeight-window.innerHeight)*100)+'%';
+  document.getElementById('nav').classList.toggle('sc',window.scrollY>40);
+});
+
+/* ── STAT MODALS ─────────────────────────────────── */
+const statContent={
+  countries:{
+    title:'3 Countries of Study',
+    color:'#1a56a0',
+    tag:'Research scope',
+    body:`The Global Health Diasporas project focuses on three distinct national contexts, each representing different migration dynamics and health system configurations:
+
+🇨🇴 Colombia — Pacific region node, coordinated by the Instituto de Salud Pública at the Pontificia Universidad Javeriana in Bogotá. Focus on how Colombian health professionals in New York and other diaspora hubs contribute back to communities in the Pacific region, one of the most underserved and biodiverse territories in the country.
+
+🇬🇭 Ghana — A country with one of the most documented cases of health professional emigration in sub-Saharan Africa, particularly toward the UK and US. The project examines how Ghanaian diaspora professionals contribute to minority health communities in their origin country.
+
+🇱🇰 Sri Lanka — Representing Southeast Asian migration dynamics, with a significant diaspora of health professionals in Australia, Canada, and the UK. The node examines how transnational health networks operate across cultural and linguistic distance.
+
+Together, these three cases allow for cross-national comparison of how diaspora health professionals mediate between Global North health systems and underserved communities in the Global South.`
+  },
+  theories:{
+    title:'7 Theoretical Frameworks',
+    color:'#0a7060',
+    tag:'Theoretical lenses',
+    body:`The framework integrates seven complementary theoretical lenses, each illuminating a different dimension of health professional migration:
+
+1. Social Networks & Relational Approach — How interpersonal ties structure migration decisions and resource flows (Massey et al., 1993; Granovetter, 1973).
+
+2. World-Systems Perspective — How global structural inequalities between core and periphery drive migration (Wallerstein; Labonté & Schrecker, 2007).
+
+3. Social & Human Capital — How skills, credentials, and relational resources are accumulated and transferred across contexts (Becker, 1964; Bourdieu, 1986; Coleman, 1988).
+
+4. Diaspora Perspectives — How multi-sited communities maintain enduring ties with places of origin and destination (Safran, 1991; Cohen, 2008; Stuart Hall).
+
+5. Institutionalism & Political Economy — How employment conditions and power relations produce unequal outcomes (EMCONET: Benach & Muntaner, 2010).
+
+6. Transnationalism — How migrants forge simultaneous relations linking origin and destination (Basch et al., 1994; Levitt & Glick Schiller, 2004).
+
+7. Global Care Chains — How care labor is extracted from South to North along gendered and racialized lines (Hochschild, 2000; Yeates, 2009; Esguerra, 2014).
+
+No single theory captures the full complexity — this integration is the framework's central contribution.`
+  },
+  stages:{
+    title:'6 Migration Stages',
+    color:'#bf3a3a',
+    tag:'Migration process',
+    body:`The migration trajectory is divided into six interconnected stages — but it is never strictly linear. Feedback loops run in all directions, and professionals may cycle through stages multiple times:
+
+Stage 1 · Origin / Pre-departure — Contexts of exclusion, inequality, aspirations, and imaginaries. Push factors: low wages, insecurity, limited professional development. Information gathered through social networks.
+
+Stage 2 · Transit / Mobility — Routes, intermediaries, risks, and costs. Support networks reduce information asymmetry. Legal status negotiations begin here.
+
+Stage 3 · Arrival / Settlement — Initial insertion into work, housing, and legal systems. Credential recognition limbo — where many professionals get "stuck." Discrimination and barriers to institutional support.
+
+Stage 4 · Establishment / Integration — Building social networks and community life. Double consciousness: operating in two cultural frameworks simultaneously. Acculturative stress and psychosocial factors emerge.
+
+Stage 5 · Transnational Engagement — Remittances and financial transfers. Knowledge transfer and diaspora health missions. Political participation across borders. The "going and coming" — circular practices of care.
+
+Stage 6 · Return / Reconfiguration — Returns, circulations, and re-migration decisions. New forms of belonging and transnational citizenship. Brain circulation rather than linear brain drain.
+
+⟳ The dashed return arc in the diagram represents how experiences at Stage 6 reshape conditions at Stage 1 — and how resources generated at any stage feed back into all others.`
+  },
+  dimensions:{
+    title:'9 Analytical Dimensions',
+    color:'#5530b0',
+    tag:'Intersectional analysis',
+    body:`The framework applies nine interdependent analytical dimensions, organized around intersectionality as the central axis (Crenshaw, 1989; Collins & Bilge, 2016):
+
+🔹 Intersectionality — The core epistemological axis. Gender, race, class, and legal status do not operate in isolation — they interact to produce specific configurations of opportunity and vulnerability.
+
+🔹 Gender — Women from the Global South are disproportionately concentrated in care-intensive roles in receiving countries, reflecting the transnational transfer of reproductive labor (Kofman & Raghuram, 2015).
+
+🔹 Ethnicity — Structural racism in credential recognition, hiring, and promotion reflects colonial logics persisting in receiving-country institutions (Crenshaw, 1989).
+
+🔹 Social class — Determines who can navigate migration barriers. For some, migration is a capital accumulation strategy; for others, a response to economic expulsion (Sassen, 2015).
+
+🔹 Legal status — Creates periods of limbo during which professionals cannot fully practice, generating systematic vulnerability toward employers (EMCONET; Benach et al., 2011).
+
+🔹 Territory — Migration often starts from rural, peripheral, and underserved areas — amplifying existing equity gaps in health access (PAHO, 2023).
+
+🔹 Generation — First-generation migrants maintain visceral ties to origin; second and third generations inhabit spaces of cultural hybridity (Stuart Hall's "third space").
+
+🔹 Climate & conflict — Emerging structural determinants that force involuntary migration of health professionals, particularly from conflict-affected zones (WHO, 2002; IPCC, 2022).
+
+🔹 Decolonial perspective — Challenges North-South asymmetries in knowledge production and centers Southern epistemologies in health research (Walsh; Quijano; Fanon).`
+  }
+};
+
+function openStatModal(key){
+  const d=statContent[key];
+  document.getElementById('mBar').style.background=d.color;
+  document.getElementById('mTitle').textContent=d.title;
+  document.getElementById('mBody').style.whiteSpace='pre-line';
+  document.getElementById('mBody').textContent=d.body;
+  const tg=document.getElementById('mTag');tg.textContent=d.tag;tg.style.background=d.color;
+  document.getElementById('ov').classList.add('on');
+}
+
+/* ── INIT ───────────────────────────────────────── */
+renderStages();
+renderTheories();
+renderMatrix();
+renderITags();
+renderImpl();
+renderBib();
+</script>
+</body>
+</html>
